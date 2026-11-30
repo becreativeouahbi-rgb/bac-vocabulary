@@ -416,3 +416,153 @@ footer p {
     font-size: 15px;
 }
 
+
+/* Fluency session dashboard */
+
+#session-controls {
+    background: #faf6f8;
+    border: 1px solid #eadce5;
+    border-radius: 22px;
+    padding: 25px;
+    margin: 25px 0;
+}
+
+.session-heading h3 {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    margin: 0;
+}
+
+.session-heading p {
+    color: var(--plum);
+    font-size: 14px;
+}
+
+.session-dashboard {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.session-stat {
+    background: white;
+    padding: 22px 12px;
+    border-radius: 16px;
+    text-align: center;
+}
+
+.session-stat span {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--plum);
+    font-weight: bold;
+}
+
+.session-stat strong {
+    display: block;
+    font-family: Georgia, serif;
+    font-size: 32px;
+    color: var(--dark);
+    margin-top: 8px;
+    font-variant-numeric: tabular-nums;
+}
+
+.progress-track {
+    background: #eadfe6;
+    height: 12px;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#vocabulary-progress {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(
+        90deg,
+        #a78bb0,
+        #795568
+    );
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+#progress-message {
+    font-size: 13px;
+    color: var(--plum);
+}
+
+.session-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+#session-duration {
+    padding: 12px 16px;
+    border: 1px solid #dfd2dc;
+    border-radius: 30px;
+    background: white;
+    color: var(--dark);
+    font-size: 14px;
+}
+
+#end-session {
+    background: white;
+    color: var(--plum);
+    border: 1px solid var(--plum);
+}
+
+#session-status {
+    color: var(--plum);
+    font-size: 13px;
+}
+
+#session-feedback {
+    background: var(--sage);
+    border-radius: 20px;
+    padding: 25px;
+    margin: 25px 0;
+}
+
+#session-feedback h3 {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    margin-top: 0;
+}
+
+.timer-warning {
+    color: #b45353 !important;
+}
+
+@media (max-width: 600px) {
+
+    #session-controls {
+        padding: 18px;
+    }
+
+    .session-dashboard {
+        gap: 8px;
+    }
+
+    .session-stat {
+        padding: 15px 5px;
+    }
+
+    .session-stat span {
+        font-size: 9px;
+        letter-spacing: 0;
+    }
+
+    .session-stat strong {
+        font-size: 24px;
+    }
+
+    .session-actions > * {
+        width: 100%;
+    }
+}
+
+
