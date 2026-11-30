@@ -209,40 +209,123 @@
         </button>
     </section>
 
-    <section id="reflection">
-        <h2>Reflect on Your Progress</h2>
-        <p>Complete this self-assessment after your conversation.</p>
+    
+<section id="reflection">
 
-        <div class="assessment-list">
+    <p class="reflection-label">YOUR LEARNING JOURNEY</p>
 
+    <h2>Reflect on Your Progress ♡</h2>
+
+    <p>Take a moment to think about your conversation.
+    Be honest with yourself — every small improvement matters.</p>
+
+    <div class="reflection-notice">
+        <strong>Self-Assessment</strong>
+        <p>Choose the answer that best describes your experience.</p>
+    </div>
+
+    <div class="reflection-table">
+
+        <div class="reflection-row">
+            <strong>I used at least five vocabulary words.</strong>
             <label>
-                <input type="checkbox">
-                I used at least five vocabulary words.
+                <input type="radio" name="assessment1" value="Yes">
+                Yes
             </label>
-
             <label>
-                <input type="checkbox">
-                I answered using complete sentences.
+                <input type="radio" name="assessment1" value="Not yet">
+                Not yet
             </label>
-
-            <label>
-                <input type="checkbox">
-                I expressed my own ideas.
-            </label>
-
-            <label>
-                <input type="checkbox">
-                I understood most of the questions.
-            </label>
-
         </div>
 
-        <h3>What would you like to improve?</h3>
+        <div class="reflection-row">
+            <strong>I answered using complete sentences.</strong>
+            <label>
+                <input type="radio" name="assessment2" value="Yes">
+                Yes
+            </label>
+            <label>
+                <input type="radio" name="assessment2" value="Not yet">
+                Not yet
+            </label>
+        </div>
 
-        <textarea
-            rows="3"
-            placeholder="My next goal is..."></textarea>
-    </section>
+        <div class="reflection-row">
+            <strong>I expressed my own ideas and opinions.</strong>
+            <label>
+                <input type="radio" name="assessment3" value="Yes">
+                Yes
+            </label>
+            <label>
+                <input type="radio" name="assessment3" value="Not yet">
+                Not yet
+            </label>
+        </div>
+
+        <div class="reflection-row">
+            <strong>I understood most of the questions.</strong>
+            <label>
+                <input type="radio" name="assessment4" value="Yes">
+                Yes
+            </label>
+            <label>
+                <input type="radio" name="assessment4" value="Not yet">
+                Not yet
+            </label>
+        </div>
+
+    </div>
+
+    <h3>How confident do you feel?</h3>
+
+    <div class="confidence-options">
+
+        <label>
+            <input type="radio" name="confidence" value="Still learning">
+            <span>🌱</span>
+            Still learning
+        </label>
+
+        <label>
+            <input type="radio" name="confidence" value="Getting better">
+            <span>🌷</span>
+            Getting better
+        </label>
+
+        <label>
+            <input type="radio" name="confidence" value="Feeling confident">
+            <span>🌸</span>
+            Feeling confident
+        </label>
+
+    </div>
+
+    <h3>My next learning goal</h3>
+
+    <textarea
+        id="learning-goal"
+        rows="3"
+        placeholder="Next time, I would like to improve...">
+    </textarea>
+
+    <div class="reflection-actions">
+
+        <button id="download-report" disabled>
+            ↓ Download My Practice Report
+        </button>
+
+        <button id="new-practice" class="secondary-button">
+            Start Another Practice
+        </button>
+
+    </div>
+
+    <p id="report-status">
+        Complete a fluency session to unlock your practice report.
+    </p>
+
+</section>
+
 
 </main>
 
