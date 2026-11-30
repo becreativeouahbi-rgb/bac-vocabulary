@@ -1,0 +1,32 @@
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fcf8f6;
+    color: #543b51;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px;
+    line-height: 1.7;
+}
+
+h1 {
+    color: #795568;
+    font-size: 36px;
+}
+
+h2 {
+    color: #795568;
+}
+
+button {
+    background: #795568;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 20px;
+    cursor: pointer;
+}
+
+audio {
+    width: 100%;
+}
