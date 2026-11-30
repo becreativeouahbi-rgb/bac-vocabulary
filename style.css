@@ -648,3 +648,144 @@ footer p {
 
 
 
+/* Student reflection and assessment */
+
+.reflection-label {
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: bold;
+    color: var(--plum);
+}
+
+.reflection-notice {
+    background: var(--peach);
+    border-radius: 16px;
+    padding: 20px;
+    margin: 25px 0;
+}
+
+.reflection-notice p {
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+.reflection-table {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.reflection-row {
+    display: grid;
+    grid-template-columns: 1fr 90px 110px;
+    align-items: center;
+    gap: 15px;
+    background: var(--cream);
+    border-radius: 14px;
+    padding: 20px;
+}
+
+.reflection-row strong {
+    font-size: 15px;
+    font-weight: normal;
+}
+
+.reflection-row label {
+    cursor: pointer;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+input[type="radio"] {
+    accent-color: var(--plum);
+    width: 17px;
+    height: 17px;
+    vertical-align: middle;
+    cursor: pointer;
+}
+
+.confidence-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 20px 0 30px;
+}
+
+.confidence-options label {
+    background: var(--lavender);
+    padding: 20px 10px;
+    border-radius: 18px;
+    text-align: center;
+    cursor: pointer;
+    border: 2px solid transparent;
+    font-size: 14px;
+}
+
+.confidence-options label:nth-child(1) {
+    background: var(--sage);
+}
+
+.confidence-options label:nth-child(2) {
+    background: var(--rose);
+}
+
+.confidence-options label span {
+    display: block;
+    font-size: 36px;
+    margin: 10px 0;
+}
+
+.confidence-options label:has(input:checked) {
+    border-color: var(--plum);
+}
+
+.reflection-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.secondary-button {
+    background: white;
+    color: var(--plum);
+    border: 1px solid var(--plum);
+}
+
+.secondary-button:hover {
+    background: var(--rose);
+    color: var(--dark);
+}
+
+#report-status {
+    font-size: 13px;
+    color: var(--plum);
+}
+
+@media (max-width: 600px) {
+
+    .reflection-row {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        padding: 15px;
+    }
+
+    .reflection-row strong {
+        grid-column: 1 / -1;
+    }
+
+    .confidence-options {
+        gap: 8px;
+    }
+
+    .confidence-options label {
+        font-size: 11px;
+        padding: 12px 5px;
+    }
+
+    .reflection-actions button {
+        width: 100%;
+    }
+}
+
+
+
