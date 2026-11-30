@@ -18,62 +18,53 @@ html {
 }
 
 body {
-    font-family: Arial, sans-serif;
+    margin: 0 auto;
+    max-width: 1200px;
+    padding: 30px;
     background: var(--cream);
     color: var(--dark);
-    max-width: 1150px;
-    margin: 0 auto;
-    padding: 30px;
-    font-size: 17px;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
     line-height: 1.8;
 }
 
-/* Main banner */
-
 header {
     background: linear-gradient(
-        135deg, #f5e2e8, #ebe2f3
+        135deg,
+        var(--rose),
+        var(--lavender)
     );
-    border-radius: 28px;
-    padding: 60px 35px;
+    border-radius: 30px;
+    padding: 65px 30px;
     text-align: center;
-    margin-bottom: 25px;
 }
 
 header h1 {
     font-family: Georgia, serif;
-    font-size: clamp(36px, 5vw, 58px);
-    color: var(--dark);
+    font-size: clamp(32px, 5vw, 55px);
     line-height: 1.2;
     margin: 20px 0;
 }
 
 header p {
+    margin: 8px 0;
     color: var(--plum);
-    max-width: 700px;
-    margin: 15px auto;
 }
-
-/* Navigation */
 
 nav {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    align-items: center;
     gap: 12px;
-    padding: 20px 0;
-    margin-bottom: 25px;
-    color: transparent;
+    margin: 30px 0;
 }
 
 nav a {
-    text-decoration: none;
-    color: var(--plum);
     background: white;
-    border: 1px solid #e5d6df;
-    padding: 12px 22px;
+    color: var(--plum);
+    padding: 10px 22px;
     border-radius: 30px;
+    text-decoration: none;
     font-weight: bold;
     transition: 0.2s;
 }
@@ -83,82 +74,109 @@ nav a:hover {
     color: white;
 }
 
-/* Learning sections */
-
 section {
     background: white;
+    border-radius: 24px;
     padding: 35px;
     margin-bottom: 30px;
-    border-radius: 24px;
-    box-shadow: 0 6px 25px
-        rgba(84, 59, 81, 0.06);
-    border: 1px solid #eee5e9;
+    box-shadow: 0 6px 25px rgba(84, 59, 81, 0.06);
     scroll-margin-top: 20px;
 }
 
-#strand1 {
-    border-top: 8px solid #ddbaca;
+#home {
+    border-top: 7px solid var(--rose);
 }
 
-#strand2 {
-    border-top: 8px solid #bacdb0;
+#categories {
+    border-top: 7px solid var(--sage);
 }
 
-#strand3 {
-    border-top: 8px solid #cbb8e0;
+#practice {
+    border-top: 7px solid var(--lavender);
 }
 
-#strand4 {
-    border-top: 8px solid #e8cba6;
+#reflection {
+    border-top: 7px solid var(--peach);
 }
 
 h2 {
     font-family: Georgia, serif;
-    color: var(--plum);
-    font-size: 28px;
-    line-height: 1.4;
+    font-size: 29px;
+    line-height: 1.3;
     margin-top: 0;
 }
 
 h3 {
-    color: var(--dark);
     font-size: 19px;
+    line-height: 1.5;
 }
 
-/* Audio player */
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 25px;
+}
 
-audio {
+.category-card {
+    border-radius: 22px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(84, 59, 81, 0.12);
+}
+
+.science {
+    background: var(--sage);
+}
+
+.society {
+    background: var(--rose);
+}
+
+.culture {
+    background: var(--lavender);
+}
+
+.category-icon {
+    font-size: 40px;
+}
+
+.category-label {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--plum);
+    font-weight: bold;
+}
+
+.category-card h3 {
+    font-family: Georgia, serif;
+    font-size: 22px;
+    margin-top: 0;
+}
+
+.category-card ul {
+    padding-left: 20px;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.category-card button {
+    margin-top: auto;
     width: 100%;
-    margin: 15px 0;
 }
-
-/* Writing areas */
-
-textarea {
-    width: 100%;
-    min-height: 140px;
-    padding: 18px;
-    border: 1px solid #dfcdd8;
-    border-radius: 15px;
-    background: #fcf8fa;
-    color: var(--dark);
-    font-family: inherit;
-    font-size: 16px;
-    resize: vertical;
-}
-
-textarea:focus {
-    outline: 2px solid #cbb8e0;
-}
-
-/* Buttons */
 
 button {
     background: var(--plum);
     color: white;
     border: none;
+    padding: 14px 22px;
     border-radius: 30px;
-    padding: 14px 25px;
     font-size: 15px;
     cursor: pointer;
     transition: 0.2s;
@@ -168,38 +186,97 @@ button:hover {
     background: var(--dark);
 }
 
-/* Footer */
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+textarea {
+    width: 100%;
+    padding: 18px;
+    border: 1px solid #dfd2dc;
+    border-radius: 15px;
+    font-family: inherit;
+    font-size: 16px;
+    resize: vertical;
+    margin: 15px 0;
+}
+
+textarea:focus {
+    outline: 2px solid var(--plum);
+    outline-offset: 2px;
+}
+
+#vocabulary-panel {
+    background: var(--sage);
+    padding: 20px;
+    border-radius: 18px;
+    margin: 20px 0;
+}
+
+#chat-container {
+    background: var(--lavender);
+    padding: 25px;
+    border-radius: 18px;
+    min-height: 180px;
+}
+
+.assessment-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.assessment-list label {
+    background: var(--cream);
+    padding: 15px;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+input[type="checkbox"] {
+    accent-color: var(--plum);
+    width: 18px;
+    height: 18px;
+    margin-right: 10px;
+}
 
 footer {
     text-align: center;
-    padding: 30px;
     color: var(--plum);
-    border-top: 1px solid #e5d6df;
+    padding: 20px;
     font-size: 14px;
 }
 
-/* Mobile phones */
+footer p {
+    margin: 5px;
+}
+
+@media (max-width: 850px) {
+    .category-grid {
+        grid-template-columns: 1fr;
+    }
+}
 
 @media (max-width: 600px) {
     body {
         padding: 15px;
-        font-size: 16px;
     }
 
     header {
-        padding: 35px 20px;
+        padding: 40px 20px;
     }
 
     section {
         padding: 22px;
     }
 
-    h2 {
-        font-size: 24px;
+    nav a {
+        padding: 8px 14px;
+        font-size: 13px;
     }
 
-    nav a {
-        font-size: 13px;
-        padding: 10px 14px;
+    h2 {
+        font-size: 25px;
     }
 }
