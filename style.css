@@ -1,32 +1,205 @@
 
-body {
-    font-family: Arial, sans-serif;
-    background: #fcf8f6;
-    color: #543b51;
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 30px;
-    line-height: 1.7;
+:root {
+    --cream: #fcf8f6;
+    --plum: #795568;
+    --dark: #543b51;
+    --rose: #f5e2e8;
+    --sage: #e4ecdf;
+    --lavender: #ebe2f3;
+    --peach: #f5e9d9;
 }
 
-h1 {
-    color: #795568;
-    font-size: 36px;
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 30px;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+/* Main banner */
+
+header {
+    background: linear-gradient(
+        135deg, #f5e2e8, #ebe2f3
+    );
+    border-radius: 28px;
+    padding: 60px 35px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+header h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(36px, 5vw, 58px);
+    color: var(--dark);
+    line-height: 1.2;
+    margin: 20px 0;
+}
+
+header p {
+    color: var(--plum);
+    max-width: 700px;
+    margin: 15px auto;
+}
+
+/* Navigation */
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 0;
+    margin-bottom: 25px;
+    color: transparent;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--plum);
+    background: white;
+    border: 1px solid #e5d6df;
+    padding: 12px 22px;
+    border-radius: 30px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+nav a:hover {
+    background: var(--plum);
+    color: white;
+}
+
+/* Learning sections */
+
+section {
+    background: white;
+    padding: 35px;
+    margin-bottom: 30px;
+    border-radius: 24px;
+    box-shadow: 0 6px 25px
+        rgba(84, 59, 81, 0.06);
+    border: 1px solid #eee5e9;
+    scroll-margin-top: 20px;
+}
+
+#strand1 {
+    border-top: 8px solid #ddbaca;
+}
+
+#strand2 {
+    border-top: 8px solid #bacdb0;
+}
+
+#strand3 {
+    border-top: 8px solid #cbb8e0;
+}
+
+#strand4 {
+    border-top: 8px solid #e8cba6;
 }
 
 h2 {
-    color: #795568;
+    font-family: Georgia, serif;
+    color: var(--plum);
+    font-size: 28px;
+    line-height: 1.4;
+    margin-top: 0;
 }
 
-button {
-    background: #795568;
-    color: white;
-    border: none;
-    border-radius: 12px;
-    padding: 12px 20px;
-    cursor: pointer;
+h3 {
+    color: var(--dark);
+    font-size: 19px;
 }
+
+/* Audio player */
 
 audio {
     width: 100%;
+    margin: 15px 0;
+}
+
+/* Writing areas */
+
+textarea {
+    width: 100%;
+    min-height: 140px;
+    padding: 18px;
+    border: 1px solid #dfcdd8;
+    border-radius: 15px;
+    background: #fcf8fa;
+    color: var(--dark);
+    font-family: inherit;
+    font-size: 16px;
+    resize: vertical;
+}
+
+textarea:focus {
+    outline: 2px solid #cbb8e0;
+}
+
+/* Buttons */
+
+button {
+    background: var(--plum);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 14px 25px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: var(--dark);
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: var(--plum);
+    border-top: 1px solid #e5d6df;
+    font-size: 14px;
+}
+
+/* Mobile phones */
+
+@media (max-width: 600px) {
+    body {
+        padding: 15px;
+        font-size: 16px;
+    }
+
+    header {
+        padding: 35px 20px;
+    }
+
+    section {
+        padding: 22px;
+    }
+
+    h2 {
+        font-size: 24px;
+    }
+
+    nav a {
+        font-size: 13px;
+        padding: 10px 14px;
+    }
 }
