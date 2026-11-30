@@ -280,3 +280,81 @@ footer p {
         font-size: 25px;
     }
 }
+
+
+/* Interactive vocabulary reminders */
+
+.vocabulary-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.vocabulary-tag {
+    background: rgba(255, 255, 255, 0.85);
+    color: var(--dark);
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: 14px;
+    border: 1px solid rgba(121, 85, 104, 0.15);
+}
+
+.active-category {
+    outline: 3px solid var(--plum);
+    outline-offset: 4px;
+}
+
+#selected-category {
+    font-weight: bold;
+    color: var(--plum);
+    font-size: 18px;
+}
+
+/* Conversation messages */
+
+.chat-message {
+    padding: 18px 22px;
+    border-radius: 18px;
+    margin: 15px 0;
+    max-width: 85%;
+    overflow-wrap: anywhere;
+}
+
+.chat-message p {
+    margin: 8px 0;
+}
+
+.bot-message {
+    background: white;
+    border-bottom-left-radius: 4px;
+    margin-right: auto;
+}
+
+.bot-message strong {
+    color: var(--plum);
+    font-size: 14px;
+}
+
+.student-message {
+    background: var(--plum);
+    color: white;
+    border-bottom-right-radius: 4px;
+    margin-left: auto;
+}
+
+.student-message strong {
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    .chat-message {
+        max-width: 95%;
+        padding: 15px;
+    }
+
+    .vocabulary-tag {
+        font-size: 12px;
+        padding: 6px 12px;
+    }
+}
