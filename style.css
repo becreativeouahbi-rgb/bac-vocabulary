@@ -358,3 +358,61 @@ footer p {
         padding: 6px 12px;
     }
 }
+
+
+/* Topic selection */
+
+#topic-select {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid #d8c8d4;
+    border-radius: 14px;
+    background: white;
+    color: var(--dark);
+    font-family: inherit;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#topic-select:focus {
+    outline: 2px solid var(--plum);
+    outline-offset: 2px;
+}
+
+/* Collapsible vocabulary panel */
+
+.vocabulary-details {
+    background: rgba(255, 255, 255, 0.45);
+    border-radius: 16px;
+    padding: 18px;
+    margin-top: 20px;
+}
+
+.vocabulary-details summary {
+    font-weight: bold;
+    color: var(--plum);
+    cursor: pointer;
+}
+
+.vocabulary-tag {
+    background: white;
+    color: var(--dark);
+    transition: 0.2s;
+}
+
+.vocabulary-tag:hover,
+.vocabulary-tag.selected-word {
+    background: var(--plum);
+    color: white;
+}
+
+#word-definition {
+    background: white;
+    padding: 18px;
+    border-radius: 12px;
+    border-left: 4px solid var(--plum);
+    margin-top: 20px;
+    color: var(--dark);
+    font-size: 15px;
+}
+
