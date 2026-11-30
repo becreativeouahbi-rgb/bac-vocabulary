@@ -566,3 +566,85 @@ footer p {
 }
 
 
+/* Improved conversation experience */
+
+#chat-container {
+    max-height: 480px;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: #bca5bc transparent;
+}
+
+#chat-container::-webkit-scrollbar {
+    width: 7px;
+}
+
+#chat-container::-webkit-scrollbar-thumb {
+    background: #bca5bc;
+    border-radius: 20px;
+}
+
+.conversation-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0 8px;
+}
+
+.conversation-tools button {
+    background: white;
+    color: var(--plum);
+    border: 1px solid #dfd2dc;
+    padding: 10px 18px;
+    font-size: 13px;
+}
+
+.conversation-tools button:hover:not(:disabled) {
+    background: var(--rose);
+    color: var(--dark);
+}
+
+#conversation-help {
+    background: #fff8e9;
+    border: 1px solid #eadcc2;
+    border-left: 4px solid #c7a66b;
+    border-radius: 14px;
+    padding: 18px;
+    margin: 15px 0;
+    color: var(--dark);
+    font-size: 15px;
+}
+
+#student-answer {
+    min-height: 100px;
+}
+
+.bot-message {
+    box-shadow: 0 3px 10px rgba(84, 59, 81, 0.04);
+}
+
+.student-message {
+    box-shadow: 0 3px 10px rgba(84, 59, 81, 0.08);
+}
+
+@media (max-width: 600px) {
+
+    #chat-container {
+        max-height: 380px;
+        padding: 15px;
+    }
+
+    .conversation-tools {
+        gap: 7px;
+    }
+
+    .conversation-tools button {
+        flex: 1;
+        padding: 10px;
+        font-size: 11px;
+    }
+}
+
+
+
