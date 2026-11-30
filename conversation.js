@@ -328,40 +328,137 @@ simplifyButton.addEventListener("click", function () {
     );
 });
 
+
 let pendingReply = false;
+let capturedAnswer = "";
+let aiBusy = false;
+let conversationVersion = 0;
+let aiHistory = [];
 
-sendButton.addEventListener("click", function () {
+function resetAIConversation() {
+    conversationVersion++;
+    aiHistory = [];
+    aiBusy = false;
+    pendingReply = false;
+    capturedAnswer = "";
+}
 
-    pendingReply =
-        sessionActive && answerInput.value.trim() !== "";
+sendButton.addEventListener("click", function (event) {
+
+    if (aiBusy) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        return;
+    }
+
+    capturedAnswer = answerInput.value.trim();
+    pendingReply = sessionActive && capturedAnswer !== "";
 
 }, true);
 
-sendButton.addEventListener("click", function () {
+sendButton.addEventListener("click", async function () {
 
-    if (!pendingReply || !sessionActive) return;
+    if (!pendingReply || !sessionActive || aiBusy) return;
 
     pendingReply = false;
     helpPanel.hidden = true;
 
-    const topic = conversationTopics[selectedTopic];
+    const topicName = selectedTopic;
+    const topic = conversationTopics[topicName];
+    const studentAnswer = capturedAnswer;
+    const version = conversationVersion;
+
+    if (!topic) return;
+
+    aiBusy = true;
+    sendButton.disabled = true;
+    sendButton.textContent = "Thinking...";
+
+    if (aiHistory.length === 0) {
+        aiHistory.push({
+            role: "assistant",
+            content: topic.questions[questionIndex]
+        });
+    }
+
+    const vocabulary = [
+        ...new Set(
+            topic.hints.join(",").split(",")
+                .map(word => word.trim())
+                .filter(Boolean)
+        )
+    ].join(", ");
+
+    let reply;
+
+    try {
+
+        const response = await fetch(
+            "/.netlify/functions/chat",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    topic: topicName,
+                    vocabulary: vocabulary,
+                    message: studentAnswer,
+                    history: aiHistory.slice(-12),
+                    mode: "conversation"
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || !data.reply) {
+            throw new Error("AI unavailable");
+        }
+
+        reply = data.reply;
+
+    } catch (error) {
+
+        const nextIndex =
+            (questionIndex + 1) % topic.questions.length;
+
+        reply =
+            "AI is temporarily unavailable. Let's continue with a practice question. " +
+            topic.questions[nextIndex];
+
+    } finally {
+
+        if (version === conversationVersion) {
+
+            aiBusy = false;
+            sendButton.disabled = !sessionActive;
+            sendButton.textContent = "Send Answer";
+
+        }
+    }
+
+    if (
+        version !== conversationVersion ||
+        !sessionActive ||
+        selectedTopic !== topicName
+    ) return;
 
     questionIndex =
         (questionIndex + 1) % topic.questions.length;
 
-    const encouragement = [
-        "Thank you for sharing your ideas.",
-        "Let's explore another question.",
-        "Keep practising with familiar vocabulary.",
-        "Now, think about this question.",
-        "Let's continue our conversation."
-    ];
+    aiHistory.push({
+        role: "user",
+        content: studentAnswer
+    });
 
-    addPartnerMessage(
-        encouragement[questionIndex] +
-        " " +
-        topic.questions[questionIndex]
-    );
+    aiHistory.push({
+        role: "assistant",
+        content: reply
+    });
+
+    addPartnerMessage(reply);
+
 });
 
 answerInput.addEventListener("keydown", function (event) {
@@ -370,7 +467,7 @@ answerInput.addEventListener("keydown", function (event) {
 
         event.preventDefault();
 
-        if (sessionActive) {
+        if (sessionActive && !aiBusy) {
             sendButton.click();
         }
     }
@@ -380,12 +477,17 @@ const previousStartSession = startSession;
 
 startSession = function () {
 
+    if (sessionActive) return;
+
+    resetAIConversation();
+
     previousStartSession();
 
     if (!sessionActive) return;
 
     questionIndex = 0;
     helpPanel.hidden = true;
+    sendButton.textContent = "Send Answer";
 
     updateConversationTools();
 };
@@ -399,8 +501,10 @@ resetSession = function () {
 
     previousResetSession();
 
+    resetAIConversation();
+
     questionIndex = 0;
-    pendingReply = false;
+    sendButton.textContent = "Send Answer";
 
     updateConversationTools();
 };
@@ -409,7 +513,13 @@ const previousEndSession = endSession;
 
 endSession = function () {
 
+    conversationVersion++;
+    aiBusy = false;
+    pendingReply = false;
+
     previousEndSession();
+
+    sendButton.textContent = "Send Answer";
 
     updateConversationTools();
 };
@@ -418,3 +528,4 @@ endButton.removeEventListener("click", previousEndSession);
 endButton.addEventListener("click", endSession);
 
 updateConversationTools();
+
