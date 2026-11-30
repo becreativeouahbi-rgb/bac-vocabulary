@@ -788,4 +788,386 @@ input[type="radio"] {
 }
 
 
+/* ===================================
+   FINAL VISUAL DESIGN
+=================================== */
+
+body {
+    background: linear-gradient(
+        160deg,
+        #fcf8f6,
+        #f8f3f8,
+        #faf7f2
+    );
+}
+
+/* Welcome banner */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    padding: 65px 35px;
+    background: linear-gradient(
+        125deg,
+        #f5e2e8 0%,
+        #f4eaf0 45%,
+        #ebe2f3 100%
+    );
+    border: 1px solid rgba(121, 85, 104, 0.1);
+    border-radius: 30px;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 30px;
+    padding: 9px 20px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: var(--plum);
+}
+
+.hero-brand {
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    margin-top: 28px;
+}
+
+.hero h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(34px, 5vw, 60px);
+    line-height: 1.2;
+    margin: 20px 0;
+    color: var(--dark);
+}
+
+.hero-description {
+    max-width: 650px;
+    margin: 20px auto 30px;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.hero-button {
+    display: inline-block;
+    background: var(--plum);
+    color: white;
+    text-decoration: none;
+    padding: 15px 30px;
+    border-radius: 40px;
+    font-size: 15px;
+    transition: 0.25s ease;
+    box-shadow: 0 8px 20px rgba(121, 85, 104, 0.15);
+}
+
+.hero-button:hover {
+    background: var(--dark);
+    transform: translateY(-2px);
+}
+
+.hero-features {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 35px;
+    font-size: 13px;
+    color: var(--plum);
+}
+
+.hero-decoration {
+    position: absolute;
+    color: var(--plum);
+    opacity: 0.08;
+    pointer-events: none;
+}
+
+.decoration-one {
+    font-size: 220px;
+    top: -70px;
+    right: -25px;
+}
+
+.decoration-two {
+    font-size: 130px;
+    bottom: 5px;
+    left: 25px;
+}
+
+.decoration-three {
+    font-size: 100px;
+    bottom: -35px;
+    right: 120px;
+}
+
+/* Navigation */
+
+.main-navigation {
+    position: sticky;
+    top: 12px;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(12px);
+    border: 1px solid #eadfe6;
+    border-radius: 40px;
+    padding: 10px;
+    margin: 25px 0;
+    box-shadow: 0 5px 20px rgba(84, 59, 81, 0.06);
+}
+
+.main-navigation a {
+    background: transparent;
+    font-size: 14px;
+    transition: 0.2s ease;
+}
+
+.main-navigation a:hover {
+    background: var(--rose);
+    color: var(--dark);
+}
+
+section {
+    scroll-margin-top: 115px;
+}
+
+/* Learning journey */
+
+.learning-journey {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: white;
+    border-radius: 24px;
+    padding: 25px 20px;
+    margin: 25px 0 35px;
+    border: 1px solid #eee5eb;
+}
+
+.journey-step {
+    flex: 1;
+    text-align: center;
+}
+
+.journey-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    margin: 0 auto 10px;
+    border-radius: 50%;
+    background: var(--rose);
+    color: var(--plum);
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.journey-step strong {
+    display: block;
+    font-family: Georgia, serif;
+    font-size: 19px;
+    color: var(--dark);
+}
+
+.journey-step small {
+    display: block;
+    color: var(--plum);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.journey-arrow {
+    color: #c9b4c3;
+    font-size: 23px;
+}
+
+/* Card improvements */
+
+.category-card {
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+@media (hover: hover) {
+    .category-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 25px rgba(84, 59, 81, 0.09);
+    }
+}
+
+button {
+    transition: background 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+button:focus-visible,
+a:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #a78bb0;
+    outline-offset: 3px;
+}
+
+/* Footer */
+
+.studio-footer {
+    background: linear-gradient(
+        135deg,
+        var(--rose),
+        var(--lavender)
+    );
+    padding: 45px 25px;
+    border-radius: 25px;
+    margin-top: 40px;
+    text-align: center;
+}
+
+.footer-flower {
+    font-size: 40px;
+    color: var(--plum);
+}
+
+.studio-footer h3 {
+    font-family: Georgia, serif;
+    font-size: 27px;
+    margin: 8px 0;
+}
+
+.studio-footer p {
+    font-size: 14px;
+    margin: 5px 0;
+}
+
+.footer-divider {
+    height: 1px;
+    width: 100px;
+    background: #c9b4c3;
+    margin: 25px auto;
+}
+
+.footer-credit {
+    font-size: 12px !important;
+    opacity: 0.8;
+}
+
+.footer-message {
+    font-style: italic;
+    margin-top: 20px !important;
+}
+
+.back-to-top {
+    display: inline-block;
+    margin-top: 20px;
+    color: var(--plum);
+    font-size: 13px;
+    text-decoration: none;
+}
+
+/* Mobile experience */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 12px;
+    }
+
+    .hero {
+        padding: 40px 18px;
+        border-radius: 22px;
+    }
+
+    .hero-badge {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .hero-brand {
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+
+    .hero-description {
+        font-size: 15px;
+    }
+
+    .hero-features {
+        gap: 10px;
+        font-size: 11px;
+    }
+
+    .main-navigation {
+        position: static;
+        border-radius: 20px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5px;
+    }
+
+    .main-navigation a {
+        text-align: center;
+        font-size: 11px;
+        padding: 10px 5px;
+    }
+
+    .learning-journey {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 25px 10px;
+        padding: 20px 10px;
+    }
+
+    .journey-arrow {
+        display: none;
+    }
+
+    .journey-step strong {
+        font-size: 17px;
+    }
+
+    .journey-step small {
+        font-size: 11px;
+    }
+
+    section {
+        padding: 20px;
+        scroll-margin-top: 15px;
+    }
+
+    section h2 {
+        font-size: 25px;
+    }
+
+    .category-card {
+        padding: 22px;
+    }
+
+    #student-answer,
+    #learning-goal,
+    #topic-select {
+        font-size: 16px;
+    }
+
+    #send-button {
+        width: 100%;
+    }
+
+    .studio-footer {
+        padding: 30px 15px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}
+
 
