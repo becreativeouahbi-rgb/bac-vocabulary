@@ -4,66 +4,174 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Vocabulary Studio</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Vocabulary Practice Partner</title>
+    <link rel="stylesheet" href="style.css?v=3">
 </head>
+
 <body>
 
-    <header>
-        <p>✿ THE VOCABULARY STUDIO</p>
-        <h1>Learn. Practise. Flourish.</h1>
-        <p>Master Baccalaureate English vocabulary through the Four Strands of language learning.</p>
-    </header>
+<header>
+    <p>✿ THE VOCABULARY STUDIO ✿</p>
+    <p>STRAND 4 — FLUENCY DEVELOPMENT</p>
+    <h1>Vocabulary Practice Partner</h1>
+    <p>Find your words. Share your ideas. Grow your confidence.</p>
+    <p>Designed for Moroccan Baccalaureate Students</p>
+</header>
 
-    <nav>
-        <a href="#strand1">Read & Listen</a> |
-        <a href="#strand2">Speak & Write</a> |
-        <a href="#strand3">Vocabulary</a> |
-        <a href="#strand4">Fluency</a>
-    </nav>
+<nav>
+    <a href="#home">Home</a>
+    <a href="#categories">Categories</a>
+    <a href="#practice">Conversation</a>
+    <a href="#reflection">Self-Assessment</a>
+</nav>
 
-    <main>
+<main>
 
-        <section id="strand1">
-            <h2>01 — Meaning-Focused Input</h2>
-            <p>Develop your vocabulary through reading and listening to meaningful texts.</p>
-            <h3>Reading Practice</h3>
-            <p>Exam reading passage coming soon.</p>
-            <h3>Listening Practice</h3>
-            <audio controls preload="none">
-                Your browser does not support audio playback.
-            </audio>
-        </section>
+    <section id="home">
+        <h2>Welcome to Your Practice Space ♡</h2>
+        <p>Build your English fluency by using vocabulary you have already learned in meaningful, everyday conversations.</p>
 
-        <section id="strand2">
-            <h2>02 — Meaning-Focused Output</h2>
-            <p>Use your vocabulary through speaking and writing activities.</p>
-            <h3>Writing Practice</h3>
-            <textarea rows="5" placeholder="Write your answer here..."></textarea>
-        </section>
+        <h3>Your Fluency Challenge</h3>
 
-        <section id="strand3">
-            <h2>03 — Language-Focused Learning</h2>
-            <p>Explore vocabulary, definitions, pronunciation and example sentences.</p>
-            <h3>Vocabulary Practice</h3>
-            <p>Interactive exercises coming soon.</p>
-        </section>
+        <ul>
+            <li>Choose a vocabulary category.</li>
+            <li>Practise for 5–10 minutes.</li>
+            <li>Try to use at least five vocabulary words.</li>
+            <li>Answer using complete sentences.</li>
+            <li>Express your own ideas and opinions.</li>
+            <li>Reflect on your feedback.</li>
+        </ul>
+    </section>
 
-        <section id="strand4">
-            <h2>04 — Fluency Development</h2>
-            <p>Build confidence by using familiar vocabulary in timed conversations.</p>
-            <h3>Conversation Practice</h3>
-            <p>Interactive chatbot coming soon.</p>
-        </section>
+    <section id="categories">
+        <h2>Choose Your Conversation Category</h2>
+        <p>Select a topic you have already studied.</p>
 
-    </main>
+        <div class="category-grid">
 
-    <footer>
-        <p>The Vocabulary Studio ♡</p>
-        <p>Baccalaureate Vocabulary Booklet Project</p>
-    </footer>
+            <article class="category-card science">
+                <span class="category-icon">🌿</span>
+                <p class="category-label">CATEGORY 01</p>
+                <h3>Science, Technology and Environment</h3>
 
-    <script src="script.js"></script>
+                <ul>
+                    <li>Science and Scientific Innovation</li>
+                    <li>Technology and Artificial Intelligence</li>
+                    <li>Environment and Sustainable Development</li>
+                </ul>
+
+                <button onclick="selectCategory(1)">
+                    Start Practising →
+                </button>
+            </article>
+
+            <article class="category-card society">
+                <span class="category-icon">🤝</span>
+                <p class="category-label">CATEGORY 02</p>
+                <h3>Society, Equality and Human Development</h3>
+
+                <ul>
+                    <li>Poverty and Social Inequality</li>
+                    <li>Education and Literacy</li>
+                    <li>Women and Gender Equality</li>
+                    <li>Health and Lifestyle</li>
+                </ul>
+
+                <button onclick="selectCategory(2)">
+                    Start Practising →
+                </button>
+            </article>
+
+            <article class="category-card culture">
+                <span class="category-icon">🌍</span>
+                <p class="category-label">CATEGORY 03</p>
+                <h3>Culture, Globalisation and Social Engagement</h3>
+
+                <ul>
+                    <li>Globalisation and Cultural Diversity</li>
+                    <li>Volunteering and Social Responsibility</li>
+                    <li>Youth and Employment</li>
+                </ul>
+
+                <button onclick="selectCategory(3)">
+                    Start Practising →
+                </button>
+            </article>
+
+        </div>
+    </section>
+
+    <section id="practice">
+        <h2>Your Conversation Space</h2>
+        <p id="selected-category">
+            Choose a category above to begin.
+        </p>
+
+        <div id="vocabulary-panel">
+            <h3>Vocabulary Reminder</h3>
+            <p>Your category vocabulary will appear here.</p>
+        </div>
+
+        <div id="chat-container">
+            <h3>Vocabulary Practice Partner</h3>
+            <p>Conversation practice will be available here.</p>
+        </div>
+
+        <textarea
+            id="student-answer"
+            rows="4"
+            placeholder="Write your answer here..."
+            disabled></textarea>
+
+        <button id="send-button" disabled>
+            Send Answer
+        </button>
+    </section>
+
+    <section id="reflection">
+        <h2>Reflect on Your Progress</h2>
+        <p>Complete this self-assessment after your conversation.</p>
+
+        <div class="assessment-list">
+
+            <label>
+                <input type="checkbox">
+                I used at least five vocabulary words.
+            </label>
+
+            <label>
+                <input type="checkbox">
+                I answered using complete sentences.
+            </label>
+
+            <label>
+                <input type="checkbox">
+                I expressed my own ideas.
+            </label>
+
+            <label>
+                <input type="checkbox">
+                I understood most of the questions.
+            </label>
+
+        </div>
+
+        <h3>What would you like to improve?</h3>
+
+        <textarea
+            rows="3"
+            placeholder="My next goal is..."></textarea>
+    </section>
+
+</main>
+
+<footer>
+    <p>The Vocabulary Studio ♡</p>
+    <p>Strand 4 — Fluency Development</p>
+    <p>Every conversation is a step towards confidence.</p>
+</footer>
+
+<script src="script.js?v=3"></script>
 
 </body>
 </html>
