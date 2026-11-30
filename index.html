@@ -112,6 +112,68 @@
             <p>Your category vocabulary will appear here.</p>
         </div>
 
+
+<div id="session-controls">
+
+    <div class="session-heading">
+        <h3>Your Fluency Challenge</h3>
+        <p>Practise at your own pace and aim to use five familiar words.</p>
+    </div>
+
+    <div class="session-dashboard">
+
+        <div class="session-stat">
+            <span>TIME REMAINING</span>
+            <strong id="timer-display">05:00</strong>
+        </div>
+
+        <div class="session-stat">
+            <span>VOCABULARY USED</span>
+            <strong id="words-used-count">0 / 5</strong>
+        </div>
+
+        <div class="session-stat">
+            <span>ANSWERS GIVEN</span>
+            <strong id="answers-count">0</strong>
+        </div>
+
+    </div>
+
+    <div class="progress-track">
+        <div id="vocabulary-progress"></div>
+    </div>
+
+    <p id="progress-message">
+        Your vocabulary journey starts here.
+    </p>
+
+    <div class="session-actions">
+
+        <select id="session-duration">
+            <option value="5">5-minute session</option>
+            <option value="10">10-minute session</option>
+        </select>
+
+        <button id="start-session" disabled>
+            Start Session
+        </button>
+
+        <button id="end-session" disabled>
+            End Session
+        </button>
+
+    </div>
+
+    <p id="session-status">
+        Select a conversation topic to get started.
+    </p>
+
+</div>
+
+<div id="session-feedback" hidden></div>
+
+
+        
         <div id="chat-container">
             <h3>Vocabulary Practice Partner</h3>
             <p>Conversation practice will be available here.</p>
