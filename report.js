@@ -1,6 +1,63 @@
 
 let completedReport = null;
 
+async function generateAIFeedback(report, history) {
+
+    if (!history.some(item => item.role === "user")) {
+        report.aiFeedback = "Not enough conversation to provide feedback.";
+        return;
+    }
+
+    reportButton.disabled = true;
+
+    reportStatus.textContent =
+        "Your Practice Partner is preparing your feedback...";
+
+    try {
+
+        const response = await fetch("/.netlify/functions/chat", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                topic: report.topic,
+                vocabulary: report.words.join(", "),
+                history: history.slice(-12),
+                mode: "feedback"
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.reply) {
+            throw new Error("Feedback unavailable");
+        }
+
+        report.aiFeedback = data.reply.replace(/\*\*/g, "");
+
+    } catch (error) {
+
+        report.aiFeedback =
+            "AI feedback is temporarily unavailable. Please complete your self-assessment.";
+
+    } finally {
+
+        if (completedReport === report) {
+
+            reportButton.disabled = false;
+
+            reportStatus.style.whiteSpace = "pre-wrap";
+
+            reportStatus.textContent =
+                "YOUR PERSONALISED FEEDBACK\n\n" +
+                report.aiFeedback +
+                "\n\nComplete your reflection before downloading your report.";
+        }
+    }
+}
+
+
 const reportButton =
     document.getElementById("download-report");
 
@@ -75,6 +132,7 @@ endSession = function () {
 
     reportStatus.textContent =
         "Your session report is ready. Complete your reflection before downloading.";
+    generateAIFeedback(completedReport, aiHistory.slice());
 };
 
 endButton.removeEventListener(
@@ -142,7 +200,11 @@ ${report.words.length
     : "No target words detected."}
 
 ========================================
+PERSONALISED AI FEEDBACK
 
+${report.aiFeedback || "No AI feedback available."}
+
+========================================
 SELF-ASSESSMENT
 
 ${assessment}
